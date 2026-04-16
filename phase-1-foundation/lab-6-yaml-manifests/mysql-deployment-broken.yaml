@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-training
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-training
+  template:
+    metadata:
+      labels:
+        app: mysql-broken          # 🐛 BUG 1: label doesn't match selector
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_DATABASE
+              value: appdb
+            # 🐛 BUG 2: MYSQL_ROOT_PASSWORD is missing — container will crash
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: mysql-storage
+          persistentVolumeClaim:
+            claimName: mysql-pvc-missing   # 🐛 BUG 3: PVC name doesn't exist

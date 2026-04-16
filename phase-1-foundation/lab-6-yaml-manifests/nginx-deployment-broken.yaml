@@ -1,18 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-yaml
-  labels:
-    app: nginx-yaml
+  name: nginx-training   # 👈 NEW NAME
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: nginx-yaml
+      app: nginx-training
   template:
     metadata:
       labels:
-        app: nginx-yaml
+        app: nginx-training
     spec:
       containers:
         - name: nginx

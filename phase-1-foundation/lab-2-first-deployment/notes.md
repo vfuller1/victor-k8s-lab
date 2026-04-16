@@ -17,10 +17,10 @@ By the end of this lab you will be able to:
 ### 1. Create a Deployment
 
 ```bash
-kubectl create deployment nginx --image=nginx
+kubectl create deployment nginx --image=nginx --replicas=2
 ```
 
-This tells Kubernetes: "Run one instance of the `nginx` container image, managed by a Deployment named `nginx`."
+This tells Kubernetes: "Run two instances of the `nginx` container image, managed by a Deployment named `nginx`."
 
 **Expected output:**
 
@@ -38,12 +38,12 @@ kubectl get deployments
 
 ```
 NAME    READY   UP-TO-DATE   AVAILABLE   AGE
-nginx   1/1     1            1           10s
+nginx   2/2     2            2           10s
 ```
 
 | Column | Meaning |
-|--------|---------|
-| `READY` | Pods running / pods desired (e.g., `1/1`) |
+|--------|--------|
+| `READY` | Pods running / pods desired (e.g., `2/2`) |
 | `UP-TO-DATE` | Pods updated to the latest spec |
 | `AVAILABLE` | Pods ready to serve traffic |
 
@@ -58,6 +58,7 @@ kubectl get pods
 ```
 NAME                     READY   STATUS    RESTARTS   AGE
 nginx-676b6c5db-x4rjk   1/1     Running   0          20s
+nginx-676b6c5db-m7p2w   1/1     Running   0          20s
 ```
 
 The pod name is auto-generated: `<deployment-name>-<replicaset-hash>-<pod-hash>`.
@@ -158,7 +159,7 @@ This removes the Deployment, its ReplicaSet, and all associated Pods.
 
 | Command | Purpose |
 |---------|---------|
-| `kubectl create deployment nginx --image=nginx` | Create a Deployment |
+| `kubectl create deployment nginx --image=nginx --replicas=2` | Create a Deployment with 2 replicas |
 | `kubectl get deployments` | List Deployments |
 | `kubectl get pods` | List Pods |
 | `kubectl get pods -o wide` | List Pods with extra detail |

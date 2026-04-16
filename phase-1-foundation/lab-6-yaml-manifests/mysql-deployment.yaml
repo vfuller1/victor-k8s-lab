@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql-training
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mysql-training
+  template:
+    metadata:
+      labels:
+        app: mysql-training
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: trainingpass   # 👈 Fine for local lab, never do this in production
+            - name: MYSQL_DATABASE
+              value: appdb
+          volumeMounts:
+            - name: mysql-storage
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: mysql-storage
+          persistentVolumeClaim:
+            claimName: mysql-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-training
+spec:
+  selector:
+    app: mysql-training
+  ports:
+    - port: 3306
+      targetPort: 3306
+  clusterIP: None   # 👈 Headless service — pods reach it via DNS name "mysql-training"
