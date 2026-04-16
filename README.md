@@ -1,10 +1,10 @@
-# victor-k8s-lab
+# victor-k8s-lab Concept
 
-A hands-on Kubernetes learning lab designed around one principle: **Build it. Break it. Fix it.**
+A Kubernetes trouble shooting lab designed around one principle: **Build it. Break it. Fix it.**
 
 ## Overview
 
-This project is a structured, self-paced lab for learning Kubernetes from the ground up. Starting with a local Minikube cluster, each lab introduces a core concept — deploying apps, inspecting pods, exposing services, scaling workloads, and writing YAML manifests. Once the fundamentals are solid, the break-fix phase challenges you to diagnose and repair intentionally broken configurations.
+This project is a structured, break fix lab for trouble shooting Kubernetes from the ground up. Starting with a local Minikube cluster, the labs introduces a core concept — deploying apps, inspecting pods, exposing services, scaling workloads, and writing YAML manifests. The break-fix phase challenges you to diagnose and repair intentionally broken configurations.
 
 No theory-only lectures. Every concept is learned by doing.
 
