@@ -41,7 +41,7 @@ kind: Service
 metadata:
   name: visit-tracker
 spec:
-  type: NodePort
+  type: ClusterIP            # 👈 Internal only — nginx proxies external traffic here
   selector:
     app: visit-tracker
   ports:

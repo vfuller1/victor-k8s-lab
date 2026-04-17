@@ -2,6 +2,10 @@
 
 A Kubernetes trouble shooting lab designed around one principle: **Build it. Break it. Fix it.**
 
+## Architecture
+
+![Kubernetes Lab Architecture](images/diagram.jpg)
+
 ## Overview
 
 This project is a structured, break fix lab for trouble shooting Kubernetes from the ground up. Starting with a local Minikube cluster, the labs introduces a core concept — deploying apps, inspecting pods, exposing services, scaling workloads, and writing YAML manifests. The break-fix phase challenges you to diagnose and repair intentionally broken configurations.

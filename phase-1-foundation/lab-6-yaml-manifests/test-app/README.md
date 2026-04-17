@@ -27,6 +27,7 @@ docker build -t visit-tracker:latest .
 ### 3. Deploy the full stack (if not already running)
 
 ```bash
+kubectl apply -f ../nginx-deployment-training.yaml
 kubectl apply -f ../mysql-pv.yaml
 kubectl apply -f ../mysql-deployment.yaml
 kubectl apply -f visit-tracker-deployment.yaml
@@ -41,10 +42,10 @@ kubectl get pods -w
 ### 5. Open in browser
 
 ```bash
-minikube service visit-tracker --url
+minikube service nginx-training --url
 ```
 
-Open the URL — you should see a page showing visit records. Refresh a few times and watch:
+Open the URL — nginx proxies traffic to visit-tracker. You should see a page showing visit records. Refresh a few times and watch:
 - New rows appear in the table
 - The **Pod** column alternates between the two replicas (load balancing)
 - Data survives if you delete and recreate the visit-tracker pods (stored in MySQL on the PV)

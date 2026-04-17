@@ -1,7 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-training-config
+data:
+  default.conf: |
+    upstream visit-tracker {
+        server visit-tracker:5000;   # 👈 ClusterIP Service DNS name
+    }
+    server {
+        listen 80;
+        location / {
+            proxy_pass         http://visit-tracker;
+            proxy_set_header   Host              $host;
+            proxy_set_header   X-Real-IP         $remote_addr;
+            proxy_set_header   X-Forwarded-For   $proxy_add_x_forwarded_for;
+        }
+    }
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-training   # 👈 NEW NAME
+  name: nginx-training
 spec:
   replicas: 2
   selector:
@@ -17,8 +36,22 @@ spec:
           image: nginx
           ports:
             - containerPort: 80
-          env:
-            - name: DATABASE_HOST
-              value: mysql-training   # 👈 DNS name of the headless Service
-            - name: DATABASE_PORT
-              value: "3306"
+          volumeMounts:
+            - name: nginx-config
+              mountPath: /etc/nginx/conf.d   # 👈 Overrides the default nginx site
+      volumes:
+        - name: nginx-config
+          configMap:
+            name: nginx-training-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-training
+spec:
+  type: NodePort           # 👈 Entry point for external traffic
+  selector:
+    app: nginx-training
+  ports:
+    - port: 80
+      targetPort: 80
